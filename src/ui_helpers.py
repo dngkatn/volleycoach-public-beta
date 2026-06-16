@@ -59,3 +59,16 @@ def format_time(seconds: float) -> str:
     if m > 0:
         return f"{m}분 {s:04.1f}초"
     return f"{s:.1f}초"
+
+
+def format_time_en(seconds: float) -> str:
+    seconds = max(0.0, float(seconds or 0.0))
+    m = int(seconds // 60)
+    s = seconds - 60 * m
+    if m > 0:
+        return f"{m} min {s:04.1f} sec"
+    return f"{s:.1f} sec"
+
+
+def format_time_bilingual(seconds: float) -> str:
+    return f"{format_time(seconds)} / {format_time_en(seconds)}"

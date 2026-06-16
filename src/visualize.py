@@ -80,7 +80,7 @@ def annotate_video(
 
     issue_count = report.get("summary", {}).get("issue_count", 0)
     score = report.get("summary", {}).get("score", "-")
-    qlabel = report.get("quality", {}).get("label", "-")
+    qlabel = report.get("quality", {}).get("label_en", report.get("quality", {}).get("label", "-"))
 
     idx = 0
     review_idx = 0
@@ -139,7 +139,7 @@ def annotate_video(
         for item in active:
             sev = item.get("severity", "low")
             prefix = {"high": "HIGH", "medium": "MED", "low": "LOW"}.get(sev, "INFO")
-            text = f"{prefix}: {item.get('title', '')[:52]}"
+            text = f"{prefix}: {item.get('title_en', item.get('title', ''))[:52]}"
             cv2.putText(frame, text, (24, y), cv2.FONT_HERSHEY_SIMPLEX, 0.58, (70, 220, 255), 2, cv2.LINE_AA)
             y += 38
 

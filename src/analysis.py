@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Tuple
 
 from .feedback import FeedbackItem, quality_label, quality_reason, score_from_feedback, top_priorities
+from .i18n import enrich_feedback_dict, quality_label_en, quality_reasons_en
 from .geometry import angle_degrees, distance, line_deviation, midpoint, percentile, safe_mean, vertical_tilt_degrees
 from .pose_backend import PoseFrame
 
@@ -330,6 +331,9 @@ def analyze_pose_frames(
 
     vis = safe_mean([f.visibility_mean for f in frames]) if frames else None
     qlabel = quality_label(meta.get("pose_detection_rate", 0.0), vis)
+    qreasons = quality_reason(meta.get("pose_detection_rate", 0.0), vis)
+    top_items = [enrich_feedback_dict(i.to_dict()) for i in top_priorities(items)]
+    feedback_items = [enrich_feedback_dict(i.to_dict()) for i in sorted(items, key=lambda x: x.time_sec)]
     report = {
         "app": "VolleyCoach MVP",
         "version": "0.1.2",
@@ -339,14 +343,16 @@ def analyze_pose_frames(
             "label": qlabel,
             "pose_detection_rate": round(meta.get("pose_detection_rate", 0.0), 3),
             "visibility_mean": round(vis, 3) if vis is not None else None,
-            "reasons": quality_reason(meta.get("pose_detection_rate", 0.0), vis),
+            "label_en": quality_label_en(qlabel),
+            "reasons": qreasons,
+            "reasons_en": quality_reasons_en(qreasons),
         },
         "summary": {
             "score": score_from_feedback(items),
             "issue_count": len(items),
-            "top_priorities": [i.to_dict() for i in top_priorities(items)],
+            "top_priorities": top_items,
         },
-        "feedback": [i.to_dict() for i in sorted(items, key=lambda x: x.time_sec)],
+        "feedback": feedback_items,
         "video_meta": normalize_meta(meta),
     }
     return report
