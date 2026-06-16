@@ -1,0 +1,19 @@
+{
+  "template_name": "overhand_serve_right_basic_v0",
+  "version": "0.1.0",
+  "skill": "serve",
+  "handedness": "right",
+  "note": "초기 MVP용 룰 기반 기준값입니다. 실제 클럽 코치 영상 20~50개를 라벨링하면서 threshold를 조정하세요.",
+  "phases": [
+    {"name": "ready", "start_ratio": 0.00, "end_ratio": 0.22},
+    {"name": "toss_swing", "start_ratio": 0.22, "end_ratio": 0.55},
+    {"name": "contact", "start_ratio": 0.35, "end_ratio": 0.78},
+    {"name": "follow_through", "start_ratio": 0.72, "end_ratio": 1.00}
+  ],
+  "thresholds": {
+    "ready_knee_too_straight_deg": 165,
+    "contact_elbow_good_min_deg": 155,
+    "body_tilt_warn_deg": 22,
+    "contact_point_low_scale_ratio": 0.08
+  }
+}

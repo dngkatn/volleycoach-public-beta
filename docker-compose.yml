@@ -1,0 +1,12 @@
+services:
+  volleycoach:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      VOLLEYCOACH_PUBLIC_MODE: "1"
+      VOLLEYCOACH_MAX_ANALYSIS_SECONDS: "60"
+      VOLLEYCOACH_MAX_UPLOAD_MB: "200"
+      VOLLEYCOACH_CLEANUP_HOURS: "6"
+      # Uncomment to require a simple access code.
+      # VOLLEYCOACH_ACCESS_CODE: "volley2026"
